@@ -18,5 +18,6 @@ contributes:
       # Confusingly, have to be put brand after the scss
       # file to make the scss:defaults available?
       theme: [default, revealjs-custom.scss, brand]
+      scrollable: true
     pptx:
       reference-doc: powerpoint/working-template.pptx
