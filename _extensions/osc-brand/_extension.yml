@@ -20,4 +20,4 @@ contributes:
       theme: [default, revealjs-custom.scss, brand]
       scrollable: true
     pptx:
-      reference-doc: powerpoint/working-template.pptx
+      reference-doc: powerpoint/lmu-osc-template.pptx
