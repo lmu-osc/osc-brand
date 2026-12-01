@@ -5,6 +5,8 @@ project:
 website:
   navbar:
     left:
+      - href: index.qmd
+        text: Home
       - href: template.qmd
         text: Brand Template
       - href: revealjs-example.qmd
