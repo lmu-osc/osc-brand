@@ -19,5 +19,10 @@ contributes:
       # file to make the scss:defaults available?
       theme: [default, brand-shared.scss, revealjs/revealjs-custom.scss, brand]
       scrollable: true
+      slide-number: true
+      show-slide-number: all # all is the default anyway
+      preview-links: auto
+      controls: true
+      progress: true # trus is default anyway
     pptx:
       reference-doc: powerpoint/lmu-osc-template.pptx
