@@ -1,166 +1,302 @@
 ---
-title: "OSC Brand — revealjs Demo"
-subtitle: "brand.yml SCSS variables in action"
+title: "OSC Brand"
+subtitle: "Branded RevealJS presentations"
 author: "LMU Open Science Center"
-format: 
+format:
   osc-brand-html: default
   osc-brand-revealjs:
     output-file: revealjs-example-slides.html
+    # keep the title slide OSC logo or remove the section below
+    title-slide-attributes:
+      data-background-image: "_extensions/osc-brand/assets/lmu-osc-logo.svg"
+      data-background-size: "220px"
+      data-background-position: "center 92%"
 ---
 
-## Palette Colors
+## Designed for clear, consistent presentations {.smaller}
 
-The brand palette defines 12 colors in `brand.yml`. These are available as SCSS variables with a `$brand-` prefix.
+::: {.columns}
 
-| SCSS variable | Hex value |
+::: {.column width="33%"}
+### Brand
+
+- Official LMU colors
+- OSC logos
+- Light and dark backgrounds
+:::
+
+::: {.column width="33%"}
+### Typography
+
+- Roboto
+- Fira Code
+- Clear heading hierarchy
+:::
+
+::: {.column width="34%"}
+### Content
+
+- Columns and fragments
+- Code and callouts
+- Links and selection
+:::
+
+:::
+
+## Brand palette {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Core
+
+| | |
 |---|---|
-| `$brand-lmu-green` | `#00883A` |
-| `$brand-lmu-black` | `#232323` |
-| `$brand-lmu-white` | `#FFF` |
-| `$brand-lmu-darkgrey` / `$brand-lmu-darkgray` | `#626468` |
-| `$brand-lmu-middlegrey` / `$brand-lmu-middlegray` | `#C0C1C3` |
-| `$brand-lmu-lightgrey` / `$brand-lmu-lightgray` | `#E6E6E7` |
-| `$brand-lmu-lichtgrau` | `#F5F5F5` |
-| `$brand-lmu-blue` | `#0F1987` |
-| `$brand-lmu-cyan` | `#009FE3` |
-| `$brand-lmu-violet` | `#8C4091` |
-| `$brand-lmu-red` | `#D71919` |
-| `$brand-lmu-orange` | `#F18700` |
+| <span style="color:#00883A">Green</span> | `#00883A` |
+| <span style="color:#232323">Black</span> | `#232323` |
+| <span style="color:#626468">Dark grey</span> | `#626468` |
+| <span style="color:#0F1987">Blue</span> | `#0F1987` |
+:::
 
----
+::: {.column width="50%"}
+### Accents
 
-## Semantic Colors
+| | |
+|---|---|
+| <span style="color:#009FE3">Cyan</span> | `#009FE3` |
+| <span style="color:#8C4091">Violet</span> | `#8C4091` |
+| <span style="color:#D71919">Red</span> | `#D71919` |
+| <span style="color:#F18700">Orange</span> | `#F18700` |
+:::
 
-Brand roles `primary`, `secondary`, `tertiary`, `success`, `info`, `warning`, and `danger` are mapped from palette entries. These feed into Bootstrap classes and Quarto components.
+:::
 
-<span class="badge text-bg-primary">primary</span>
-<span class="badge text-bg-secondary">secondary</span>
-<span class="badge text-bg-tertiary">tertiary</span>
-<span class="badge text-bg-success">success</span>
-<span class="badge text-bg-info">info</span>
-<span class="badge text-bg-warning">warning</span>
-<span class="badge text-bg-danger">danger</span>
+## Typography {.smaller}
 
-Buttons also pick up these roles:
+### Headings use Roboto, semibold
 
-<button type="button" class="btn btn-primary btn-sm">Primary</button>
-<button type="button" class="btn btn-secondary btn-sm">Secondary</button>
-<button type="button" class="btn btn-success btn-sm">Success</button>
-<button type="button" class="btn btn-info btn-sm">Info</button>
-<button type="button" class="btn btn-warning btn-sm">Warning</button>
-<button type="button" class="btn btn-danger btn-sm">Danger</button>
+Body text is readable, neutral, and consistent with the OSC brand.
 
-These correspond to `$brand-primary`, `$brand-secondary`, etc.
+> Call attention to an important idea with a clear quote.
 
----
+Inline code uses **Fira Code**, for example `quarto render`.
 
-## Typography
+## Flexible layouts {.smaller}
 
-The brand uses **Roboto** (headings and body) and **Fira Code** (monospace).
+::: {.columns}
 
-### Heading level 1
+::: {.column width="50%"}
+### Left column
 
-#### Heading level 2
+Use columns for comparisons, processes, or supporting points.
+:::
 
-##### Heading level 3
+::: {.column width="50%"}
+### Right column
 
-###### Heading level 4
+- Highlight key evidence
+- Keep text concise
+- Reveal detail step by step
+:::
 
-Body text uses the brand's base font family at the configured size and line height. The body color is set from `$brand-lmu-black` via `$body-color`.
+:::
 
-Monospace text like `Fira Code` is used for inline code. A monospace block font stack is also configured.
+::: {.fragment}
+This fragment appears after the main layout.
+:::
 
-The typography section of `brand.yml` controls `$font-family-sans-serif`, `$font-family-monospace`, and heading-specific variables like `$presentation-heading-font-weight`, `$presentation-heading-text-transform`, and heading sizes.
-
----
-
-## Code Blocks
-
-Code blocks are styled by variables like `$code-block-bg`, `$code-block-border-color`, and `$code-block-font-size`.
+## Code, ready for presentations {.smaller}
 
 ```r
 library(tidyverse)
 
-starwars |>
-  filter(homeworld == "Tatooine") |>
-  ggplot(aes(x = height, y = mass)) +
-  geom_point()
+data |>
+  filter(country == "Germany") |>
+  summarise(mean_value = mean(value))
 ```
 
-Inline code — like `dplyr::filter()` — uses `$code-color` and `$code-bg` for styling.
+Inline code remains crisp and distinct: `dplyr::filter()`
 
----
+## Callouts {.smaller}
 
-## Callouts
+::: {.columns}
 
-Quarto callouts use the brand's semantic colors via `$callout-color-note`, `$callout-color-tip`, `$callout-color-caution`, `$callout-color-warning`, and `$callout-color-important`.
-
+::: {.column width="50%"}
 ::: {.callout-note}
-A note callout using the brand's info color (`$brand-cyan`).
+Use notes for useful context.
 :::
 
 ::: {.callout-tip}
-A tip callout using the brand's success color (`$brand-green`).
+Use tips for a practical recommendation.
+:::
 :::
 
+::: {.column width="50%"}
 ::: {.callout-caution}
-A caution callout using the brand's warning color (`$brand-orange`).
+Use cautions for important limitations.
 :::
 
 ::: {.callout-warning}
-A warning callout.
+Use warnings for risks or required attention.
+:::
 :::
 
-::: {.callout-important}
-An important callout using the brand's danger color (`$brand-red`).
 :::
 
----
+## Presentation options {.smaller}
 
-## Links & Selection
+The extension enables these RevealJS defaults:
 
-Here is a [link to example.com](https://example.com) styled with `$link-color`.
-
-Select some of this text to see the `$selection-bg` and `$selection-color` styling applied to highlighted content.
-
-Also notice that muted text, like this sentence, uses `$text-muted`.
-
----
-
-## Brand Logo
-
-The brand logo can be included via the `{{</* brand logo */>}}` shortcode.
-
-{{< brand logo small >}} {{< brand logo medium >}}
-
-The medium logo switches between light and dark variants depending on the slide background mode.
-
----
-
-## Variable Reference
-
-These SCSS variables are set in `revealjs/revealjs-custom.scss` and control presentation appearance:
-
-| Variable | Controls |
+| Option | Default |
 |---|---|
-| `$body-color` | Default text color |
-| `$link-color` | Link color |
-| `$text-muted` | Muted/secondary text |
-| `$link-color-hover` | Link hover state |
-| `$selection-bg` | Text selection highlight |
-| `$selection-color` | Text selection text |
-| `$light-bg-text-color` | Text on light slides |
-| `$light-bg-link-color` | Links on light slides |
-| `$light-bg-code-color` | Code on light slides |
-| `$dark-bg-text-color` | Text on dark slides |
-| `$dark-bg-link-color` | Links on dark slides |
-| `$dark-bg-code-color` | Code on dark slides |
-| `$presentation-font-size-root` | Base font size |
-| `$presentation-h1/2/3/4-font-size` | Heading sizes |
-| `$presentation-heading-font-weight` | Heading weight |
-| `$presentation-heading-text-transform` | Heading case |
-| `$code-block-bg` | Code block background |
-| `$code-block-border-color` | Code block border |
-| `$code-block-font-size` | Code block font size |
-| `$code-color` / `$code-bg` | Inline code styling |
-| `$callout-color-*` | Callout accent colors |
+| `scrollable` | `true` |
+| `slide-number` | `true` |
+| `show-slide-number` | `all` |
+| `controls` | `true` |
+| `progress` | `true` |
+| `preview-links` | `auto` |
+
+Override any option under `format: osc-brand-revealjs`:
+
+```yaml
+format:
+  osc-brand-revealjs:
+    controls: false
+    progress: false
+    slide-number: c/t
+    transition: fade
+```
+
+## Useful slide options {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Slide attributes
+
+```markdown
+## A dark slide {background-color="#232323"}
+```
+
+```markdown
+## A smaller slide {.smaller}
+```
+
+Use Quarto classes for text sizes, columns, fragments, and vertical slide groups.
+:::
+
+::: {.column width="50%"}
+### Logos and content
+
+```markdown
+{{< brand logo small >}}
+{{< brand logo medium >}}
+{{< brand logo large >}}
+```
+
+- `small` maps to the short icon
+- `medium` swaps for dark mode
+- `large` is fixed in the current assets
+:::
+
+:::
+
+## Presets and defaults {.smaller}
+
+| Area | OSC preset |
+|---|---|
+| Presentation root | `40px` |
+| Smaller text | `0.7em` |
+| Line height | `1.3` |
+| Heading font | Roboto |
+| Heading weight | `600` |
+| Heading line height | `1.2` |
+| Body font | Roboto, with Arial fallback |
+| Monospace font | Fira Code |
+| Callout border | `0.5rem` |
+
+The `.smaller` class and RevealJS heading sizes are scaled from the `40px` root.
+
+## Brand variables in SCSS {.smaller}
+
+`brand.yml` supplies palettes and semantic roles. The RevealJS SCSS preset consumes them as theme variables:
+
+| SCSS variable | OSC value or role |
+|---|---|
+| `$body-bg` / `$body-color` | White / black in light mode |
+| `$link-color` | Semantic `info` |
+| `$selection-bg` | Lightened link color |
+| `$light-bg-text-color` | LMU black |
+| `$light-bg-link-color` | LMU blue |
+| `$dark-bg-text-color` | LMU white |
+| `$dark-bg-link-color` | LMU cyan |
+| `$dark-bg-code-color` | LMU orange |
+
+For custom styling, add format-specific SCSS rules or update `_extensions/osc-brand/revealjs/revealjs-custom.scss`.
+
+## How the themes are assembled {.smaller}
+
+The OSC RevealJS format loads these theme layers in order:
+
+```text
+Quarto default
+-> brand-shared.scss
+-> revealjs-custom.scss
+-> brand.yml
+```
+
+- `brand-shared.scss` holds palette fallbacks usable by both HTML and RevealJS
+- `revealjs-custom.scss` contains RevealJS defaults and overrides
+- `brand.yml` supplies colors, logos, fonts, and semantic roles
+- Quarto's RevealJS theme maps those values to presentation variables
+
+Bootstrap utilities such as `.btn`, `.badge`, and `.text-bg-*` belong to the HTML format and are not part of RevealJS.
+
+## OSC branding {.smaller}
+
+{{< brand logo medium >}}
+
+Brand assets can be used as medium or large logos, and the short icon is available for the corner of a slide.
+
+{{< brand logo small >}}
+
+## Dark and light backgrounds {background-color="#232323" .smaller}
+
+The branded RevealJS format supports light and dark slide backgrounds.
+
+On a dark slide:
+
+- Text switches to white
+- Links use OSC cyan
+- `Code` uses OSC orange
+- The presentation keeps a consistent visual identity
+
+[Visit the OSC](https://www.osc.lmu.de/)
+
+## Ready to present {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Built in
+
+- Slide numbers
+- Navigation controls
+- Presentation progress
+- Scrollable content
+- External-link previews
+:::
+
+::: {.column width="50%"}
+### Start with
+
+```yaml
+format:
+  osc-brand-revealjs:
+    output-file: slides.html
+```
+
+Then write your presentation in normal Quarto Markdown.
+:::
+
+:::
