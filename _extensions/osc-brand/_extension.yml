@@ -23,6 +23,6 @@ contributes:
       show-slide-number: all # all is the default anyway
       preview-links: auto
       controls: true
-      progress: true # trus is default anyway
+      progress: true # true is default anyway
     pptx:
       reference-doc: powerpoint/lmu-osc-template.pptx
