@@ -2,7 +2,10 @@
 title: "OSC Brand — revealjs Demo"
 subtitle: "brand.yml SCSS variables in action"
 author: "LMU Open Science Center"
-format: osc-brand-revealjs
+format: 
+  osc-brand-html: default
+  osc-brand-revealjs:
+    output-file: revealjs-example-slides.html
 ---
 
 ## Palette Colors
