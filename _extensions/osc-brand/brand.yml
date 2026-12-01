@@ -63,16 +63,16 @@ color:
 logo:
   images:
     icon:
-      path: lmu-osc-favicon.jpg
+      path: assets/lmu-osc-favicon.jpg
       alt: "LMU Open Science Center open book icon"
     default:
-      path: lmu-osc-logo.svg
+      path: assets/lmu-osc-logo.svg
       alt: "LMU Open Science Center logo"
     dark:
-      path: lmu-osc-logo-dark.svg
+      path: assets/lmu-osc-logo-dark.svg
       alt: "LMU Open Science Center logo"
     large:
-      path: lmu-osc-logo-large.jpg
+      path: assets/lmu-osc-logo-large.jpg
       alt: "LMU Open Science Center logo, large"
   small: icon
   medium:
