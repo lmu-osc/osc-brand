@@ -11,7 +11,6 @@
 
 
 // Colors
-$link-color: $brand-lmu-orange; // only use until a final link.color is set in brand.yml
 $text-muted: lighten($body-color, 50%);
 $link-color-hover: lighten($link-color, 15%);
 $selection-bg: lighten($link-color, 25%);
