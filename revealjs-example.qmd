@@ -1,0 +1,302 @@
+---
+title: "OSC Brand"
+subtitle: "Branded RevealJS presentations"
+author: "LMU Open Science Center"
+format:
+  osc-brand-html: default
+  osc-brand-revealjs:
+    output-file: revealjs-example-slides.html
+    # keep the title slide OSC logo or remove the section below
+    title-slide-attributes:
+      data-background-image: "_extensions/osc-brand/assets/lmu-osc-logo.svg"
+      data-background-size: "220px"
+      data-background-position: "center 92%"
+---
+
+## Designed for clear, consistent presentations {.smaller}
+
+::: {.columns}
+
+::: {.column width="33%"}
+### Brand
+
+- Official LMU colors
+- OSC logos
+- Light and dark backgrounds
+:::
+
+::: {.column width="33%"}
+### Typography
+
+- Roboto
+- Fira Code
+- Clear heading hierarchy
+:::
+
+::: {.column width="34%"}
+### Content
+
+- Columns and fragments
+- Code and callouts
+- Links and selection
+:::
+
+:::
+
+## Brand palette {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Core
+
+| | |
+|---|---|
+| <span style="color:#00883A">Green</span> | `#00883A` |
+| <span style="color:#232323">Black</span> | `#232323` |
+| <span style="color:#626468">Dark grey</span> | `#626468` |
+| <span style="color:#0F1987">Blue</span> | `#0F1987` |
+:::
+
+::: {.column width="50%"}
+### Accents
+
+| | |
+|---|---|
+| <span style="color:#009FE3">Cyan</span> | `#009FE3` |
+| <span style="color:#8C4091">Violet</span> | `#8C4091` |
+| <span style="color:#D71919">Red</span> | `#D71919` |
+| <span style="color:#F18700">Orange</span> | `#F18700` |
+:::
+
+:::
+
+## Typography {.smaller}
+
+### Headings use Roboto, semibold
+
+Body text is readable, neutral, and consistent with the OSC brand.
+
+> Call attention to an important idea with a clear quote.
+
+Inline code uses **Fira Code**, for example `quarto render`.
+
+## Flexible layouts {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Left column
+
+Use columns for comparisons, processes, or supporting points.
+:::
+
+::: {.column width="50%"}
+### Right column
+
+- Highlight key evidence
+- Keep text concise
+- Reveal detail step by step
+:::
+
+:::
+
+::: {.fragment}
+This fragment appears after the main layout.
+:::
+
+## Code, ready for presentations {.smaller}
+
+```r
+library(tidyverse)
+
+data |>
+  filter(country == "Germany") |>
+  summarise(mean_value = mean(value))
+```
+
+Inline code remains crisp and distinct: `dplyr::filter()`
+
+## Callouts {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+::: {.callout-note}
+Use notes for useful context.
+:::
+
+::: {.callout-tip}
+Use tips for a practical recommendation.
+:::
+:::
+
+::: {.column width="50%"}
+::: {.callout-caution}
+Use cautions for important limitations.
+:::
+
+::: {.callout-warning}
+Use warnings for risks or required attention.
+:::
+:::
+
+:::
+
+## Presentation options {.smaller}
+
+The extension enables these RevealJS defaults:
+
+| Option | Default |
+|---|---|
+| `scrollable` | `true` |
+| `slide-number` | `true` |
+| `show-slide-number` | `all` |
+| `controls` | `true` |
+| `progress` | `true` |
+| `preview-links` | `auto` |
+
+Override any option under `format: osc-brand-revealjs`:
+
+```yaml
+format:
+  osc-brand-revealjs:
+    controls: false
+    progress: false
+    slide-number: c/t
+    transition: fade
+```
+
+## Useful slide options {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Slide attributes
+
+```markdown
+## A dark slide {background-color="#232323"}
+```
+
+```markdown
+## A smaller slide {.smaller}
+```
+
+Use Quarto classes for text sizes, columns, fragments, and vertical slide groups.
+:::
+
+::: {.column width="50%"}
+### Logos and content
+
+```markdown
+{{< brand logo small >}}
+{{< brand logo medium >}}
+{{< brand logo large >}}
+```
+
+- `small` maps to the short icon
+- `medium` swaps for dark mode
+- `large` is fixed in the current assets
+:::
+
+:::
+
+## Presets and defaults {.smaller}
+
+| Area | OSC preset |
+|---|---|
+| Presentation root | `40px` |
+| Smaller text | `0.7em` |
+| Line height | `1.3` |
+| Heading font | Roboto |
+| Heading weight | `600` |
+| Heading line height | `1.2` |
+| Body font | Roboto, with Arial fallback |
+| Monospace font | Fira Code |
+| Callout border | `0.5rem` |
+
+The `.smaller` class and RevealJS heading sizes are scaled from the `40px` root.
+
+## Brand variables in SCSS {.smaller}
+
+`brand.yml` supplies palettes and semantic roles. The RevealJS SCSS preset consumes them as theme variables:
+
+| SCSS variable | OSC value or role |
+|---|---|
+| `$body-bg` / `$body-color` | White / black in light mode |
+| `$link-color` | Semantic `info` |
+| `$selection-bg` | Lightened link color |
+| `$light-bg-text-color` | LMU black |
+| `$light-bg-link-color` | LMU blue |
+| `$dark-bg-text-color` | LMU white |
+| `$dark-bg-link-color` | LMU cyan |
+| `$dark-bg-code-color` | LMU orange |
+
+For custom styling, add format-specific SCSS rules or update `_extensions/osc-brand/revealjs/revealjs-custom.scss`.
+
+## How the themes are assembled {.smaller}
+
+The OSC RevealJS format loads these theme layers in order:
+
+```text
+Quarto default
+-> brand-shared.scss
+-> revealjs-custom.scss
+-> brand.yml
+```
+
+- `brand-shared.scss` holds palette fallbacks usable by both HTML and RevealJS
+- `revealjs-custom.scss` contains RevealJS defaults and overrides
+- `brand.yml` supplies colors, logos, fonts, and semantic roles
+- Quarto's RevealJS theme maps those values to presentation variables
+
+Bootstrap utilities such as `.btn`, `.badge`, and `.text-bg-*` belong to the HTML format and are not part of RevealJS.
+
+## OSC branding {.smaller}
+
+{{< brand logo medium >}}
+
+Brand assets can be used as medium or large logos, and the short icon is available for the corner of a slide.
+
+{{< brand logo small >}}
+
+## Dark and light backgrounds {background-color="#232323" .smaller}
+
+The branded RevealJS format supports light and dark slide backgrounds.
+
+On a dark slide:
+
+- Text switches to white
+- Links use OSC cyan
+- `Code` uses OSC orange
+- The presentation keeps a consistent visual identity
+
+[Visit the OSC](https://www.osc.lmu.de/)
+
+## Ready to present {.smaller}
+
+::: {.columns}
+
+::: {.column width="50%"}
+### Built in
+
+- Slide numbers
+- Navigation controls
+- Presentation progress
+- Scrollable content
+- External-link previews
+:::
+
+::: {.column width="50%"}
+### Start with
+
+```yaml
+format:
+  osc-brand-revealjs:
+    output-file: slides.html
+```
+
+Then write your presentation in normal Quarto Markdown.
+:::
+
+:::
