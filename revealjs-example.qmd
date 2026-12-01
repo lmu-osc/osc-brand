@@ -136,7 +136,7 @@ The medium logo switches between light and dark variants depending on the slide 
 
 ## Variable Reference
 
-These SCSS variables are set in `revealjs-custom.scss` and control presentation appearance:
+These SCSS variables are set in `revealjs/revealjs-custom.scss` and control presentation appearance:
 
 | Variable | Controls |
 |---|---|
