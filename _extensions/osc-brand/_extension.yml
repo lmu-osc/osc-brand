@@ -15,4 +15,4 @@ contributes:
         light: [flatly, brand, lmu-osc-custom.scss]
         dark: [darkly, brand, lmu-osc-custom.scss]
     pptx:
-      reference-doc: powerpoint/working-template.pptx
+      reference-doc: powerpoint/lmu-osc-template.pptx
