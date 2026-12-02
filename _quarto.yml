@@ -8,6 +8,6 @@ website:
       - href: index.qmd
         text: Home
       - href: template.qmd
-        text: Brand Template
+        text: HTML Template
       - href: revealjs-example.qmd
-        text: Custom RevealJS
+        text: RevealJS Template
